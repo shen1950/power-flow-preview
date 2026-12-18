@@ -1,0 +1,37 @@
+{
+  "schema": "power-flow-result/v1",
+  "title": "示例：越限与孤立节点演示（构造数据）",
+  "case": "demo-violations",
+  "generated_at": "2026-12-18T00:00:00Z",
+  "source": "手算构造示例",
+  "base_mva": 100,
+  "note": "示例数据：演示低/高电压越限、支路过载、支路载荷偏高、孤立节点与非有限电压字符串。数值为构造值。",
+  "assumptions": [
+    "示例数据：4 节点辐射网 + 1 个孤立节点，数值经手工配平。",
+    "节点 5 的 vm_pu 故意写成字符串 \"NaN\"，用于演示非有限数字的降级提示。",
+    "支路 1→4 首端潮流为负，表示 PV 节点 4 向平衡节点倒送功率。"
+  ],
+  "buses": [
+    { "id": 1, "name": "平衡节点 1", "type": 3, "pd_mw": 0, "qd_mvar": 0, "p_gen_mw": 30.2, "q_gen_mvar": 13.0, "vm_pu": 1.02, "va_deg": 0.0 },
+    { "id": 2, "name": "重载节点 2", "type": 1, "pd_mw": 25, "qd_mvar": 10, "vm_pu": 0.882, "va_deg": -5.2 },
+    { "id": 3, "name": "低压节点 3", "type": "load", "pd_mw": 10, "qd_mvar": 4, "vm_pu": 0.861, "va_deg": -6.8 },
+    { "id": 4, "name": "高电压 PV 节点 4", "type": "pv", "pd_mw": 0, "qd_mvar": 0, "p_gen_mw": 6.0, "q_gen_mvar": 2.0, "vm_pu": 1.118, "va_deg": -2.4, "limit_violation": true },
+    { "id": 5, "name": "孤立节点 5", "type": "pq", "pd_mw": 0, "qd_mvar": 0, "vm_pu": "NaN" }
+  ],
+  "branches": [
+    { "from": 1, "to": 2, "r": 0.02, "x": 0.08, "rating_mva": 35, "loading_pct": 111.6, "p_from_mw": 36.1, "q_from_mvar": 14.9, "p_to_mw": -35.52, "q_to_mvar": -14.35, "loss_mw": 0.58, "loss_mvar": 0.55 },
+    { "from": 2, "to": 3, "r": 0.015, "x": 0.06, "rating_mva": 12, "loading_pct": 94.8, "p_from_mw": 10.52, "q_from_mvar": 4.35, "p_to_mw": -10.0, "q_to_mvar": -4.0, "loss_mw": 0.52, "loss_mvar": 0.35 },
+    { "from": 1, "to": 4, "r": 0.018, "x": 0.07, "rating_mva": 20, "loading_pct": 31.0, "p_from_mw": -5.9, "q_from_mvar": -1.9, "p_to_mw": 6.0, "q_to_mvar": 2.0, "loss_mw": 0.1, "loss_mvar": 0.1 }
+  ],
+  "summary": {
+    "total_load_mw": 35,
+    "total_load_mvar": 14,
+    "total_gen_mw": 36.2,
+    "total_gen_mvar": 15.0,
+    "loss_mw": 1.2,
+    "loss_mvar": 1.0,
+    "v_min_pu": 0.861,
+    "v_max_pu": 1.118,
+    "violation_count": 4
+  }
+}

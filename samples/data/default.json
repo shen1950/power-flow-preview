@@ -1,0 +1,161 @@
+{
+  "schema": "power-flow-result/v1",
+  "title": "示例：5 节点测试电网（构造数据，仅用于演示）",
+  "case": "demo-5bus",
+  "generated_at": "2026-12-18T00:00:00Z",
+  "source": "手算构造示例",
+  "tool_version": "demo-0",
+  "command": "示例数据（非真实潮流计算）",
+  "base_mva": 100,
+  "note": "本文件为构造的演示样例，数值经手工配平（总发电 = 总负荷 + 网损），不代表任何真实电网的潮流计算结果。",
+  "assumptions": [
+    "示例数据：5 节点树形网络，电压与潮流为手工构造并已配平。",
+    "电压越限阈值按默认 0.90–1.10 pu 判定；支路载荷率为输入值。",
+    "本小组件只做结果可视化，不做潮流计算。"
+  ],
+  "limits": {
+    "v_min_pu": 0.9,
+    "v_max_pu": 1.1,
+    "loading_warn_pct": 80,
+    "loading_overload_pct": 100
+  },
+  "buses": [
+    {
+      "id": 1,
+      "name": "平衡节点 1",
+      "type": "slack",
+      "pd_mw": 0,
+      "qd_mvar": 0,
+      "p_gen_mw": 42.0,
+      "q_gen_mvar": 13.78,
+      "vm_pu": 1.04,
+      "va_deg": 0.0,
+      "x": 80,
+      "y": 160,
+      "area": "A"
+    },
+    {
+      "id": 2,
+      "name": "光伏节点 2",
+      "type": "pv",
+      "pd_mw": 0,
+      "qd_mvar": 0,
+      "p_gen_mw": 9.55,
+      "q_gen_mvar": 2.9,
+      "vm_pu": 1.02,
+      "va_deg": -0.6,
+      "x": 260,
+      "y": 80,
+      "area": "A"
+    },
+    {
+      "id": 3,
+      "name": "负荷节点 3",
+      "type": "pq",
+      "pd_mw": 20,
+      "qd_mvar": 7,
+      "vm_pu": 1.005,
+      "va_deg": -1.8,
+      "x": 260,
+      "y": 260,
+      "area": "A"
+    },
+    {
+      "id": 4,
+      "name": "负荷节点 4",
+      "type": "pq",
+      "pd_mw": 18,
+      "qd_mvar": 5,
+      "vm_pu": 0.992,
+      "va_deg": -1.2,
+      "x": 470,
+      "y": 110,
+      "area": "B"
+    },
+    {
+      "id": 5,
+      "name": "负荷节点 5",
+      "type": "pq",
+      "pd_mw": 12,
+      "qd_mvar": 4,
+      "vm_pu": 0.988,
+      "va_deg": -1.0,
+      "x": 470,
+      "y": 250,
+      "area": "B"
+    }
+  ],
+  "branches": [
+    {
+      "from": 1,
+      "to": 2,
+      "r": 0.012,
+      "x": 0.045,
+      "b": 0.02,
+      "rating_mva": 60,
+      "loading_pct": 37.6,
+      "p_from_mw": 21.55,
+      "q_from_mvar": 6.6,
+      "p_to_mw": -21.1,
+      "q_to_mvar": -6.43,
+      "loss_mw": 0.45,
+      "loss_mvar": 0.17
+    },
+    {
+      "from": 1,
+      "to": 3,
+      "r": 0.01,
+      "x": 0.04,
+      "b": 0.015,
+      "rating_mva": 40,
+      "loading_pct": 54.2,
+      "p_from_mw": 20.45,
+      "q_from_mvar": 7.18,
+      "p_to_mw": -20.0,
+      "q_to_mvar": -7.0,
+      "loss_mw": 0.45,
+      "loss_mvar": 0.18
+    },
+    {
+      "from": 2,
+      "to": 4,
+      "r": 0.015,
+      "x": 0.05,
+      "b": 0.01,
+      "rating_mva": 40,
+      "loading_pct": 47.6,
+      "p_from_mw": 18.35,
+      "q_from_mvar": 5.14,
+      "p_to_mw": -18.0,
+      "q_to_mvar": -5.0,
+      "loss_mw": 0.35,
+      "loss_mvar": 0.14
+    },
+    {
+      "from": 2,
+      "to": 5,
+      "r": 0.014,
+      "x": 0.048,
+      "b": 0.01,
+      "rating_mva": 30,
+      "loading_pct": 43.3,
+      "p_from_mw": 12.3,
+      "q_from_mvar": 4.19,
+      "p_to_mw": -12.0,
+      "q_to_mvar": -4.0,
+      "loss_mw": 0.3,
+      "loss_mvar": 0.19
+    }
+  ],
+  "summary": {
+    "total_load_mw": 50,
+    "total_load_mvar": 16,
+    "total_gen_mw": 51.55,
+    "total_gen_mvar": 16.68,
+    "loss_mw": 1.55,
+    "loss_mvar": 0.68,
+    "v_min_pu": 0.988,
+    "v_max_pu": 1.04,
+    "violation_count": 0
+  }
+}

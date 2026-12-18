@@ -1,0 +1,6 @@
+{
+  "schema": "power-flow-result/v1",
+  "title": "缺字段样例：有 schema 但没有 buses",
+  "base_mva": 100,
+  "note": "用于演示 schema 匹配但缺少核心节点数组时的降级页。"
+}

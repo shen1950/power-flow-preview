@@ -1,0 +1,7 @@
+{
+  "name": "普通配置文件（非潮流结果）",
+  "version": "1.2.3",
+  "description": "<img src=x onerror=alert('pf-xss')> 用于验证降级页全文转义",
+  "features": ["alpha", "beta"],
+  "limits": { "max_iterations": 50, "tolerance": 1e-6 }
+}

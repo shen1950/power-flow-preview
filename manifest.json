@@ -1,0 +1,62 @@
+{
+  "$schema": "@dp-bohrium/widget-sdk/schemas/widget-plugin-manifest.schema.json",
+  "name": "power-flow-preview",
+  "version": "0.1.0",
+  "displayName": "潮流结果单线图预览",
+  "description": "把潮流计算结果 JSON（schema: power-flow-result/v1）渲染为中文 SVG 单线图：节点按电压幅值 pu 着色（含越限醒目标示）、节点类型符号、支路载荷率颜色与线宽、from→to 方向箭头、悬停/点击查看节点与支路明细、顶部摘要、图例、数据检查提示与免责声明。只做结果可视化，不做潮流计算；对非本 schema、缺字段、畸形或空 JSON 友好降级。",
+  "entry": "src/widget.ts",
+  "activationEvents": [
+    "workspace-file-opened"
+  ],
+  "capabilities": {
+    "files": {
+      "metadata": true,
+      "read": true
+    }
+  },
+  "contributes": {
+    "widget": {
+      "type": "file-preview",
+      "extensions": [
+        "json"
+      ]
+    }
+  },
+  "samples": [
+    {
+      "id": "default",
+      "title": "5 节点测试电网（带坐标，构造示例）",
+      "request": "samples/default.json"
+    },
+    {
+      "id": "no-coords",
+      "title": "5 节点测试电网（无坐标，自动分层布局）",
+      "request": "samples/no-coords.json"
+    },
+    {
+      "id": "violations",
+      "title": "越限与孤立节点演示（构造示例）",
+      "request": "samples/violations.json"
+    },
+    {
+      "id": "missing-fields",
+      "title": "缺字段降级（有 schema 无 buses）",
+      "request": "samples/missing-fields.json"
+    },
+    {
+      "id": "malformed",
+      "title": "畸形/截断 JSON 降级（含 script 载荷）",
+      "request": "samples/malformed.json"
+    },
+    {
+      "id": "other-json",
+      "title": "非本 schema 普通 JSON 降级（含 img 载荷）",
+      "request": "samples/other-json.json"
+    },
+    {
+      "id": "empty",
+      "title": "空文件降级",
+      "request": "samples/empty.json"
+    }
+  ]
+}

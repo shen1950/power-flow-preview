@@ -1,0 +1,1 @@
+{"schema":"power-flow-result/v1","title":"malformed <script>alert('pf-xss')</script>","buses":[{"id":1,"name":"<img src=x onerror=alert(2)>","vm_pu":1.0,"x":0,"y":0},{"id":2,"vm_pu":0.98,"x":100,"y":0}],"branches":[{"from":1,"to":2
